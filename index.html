@@ -523,6 +523,36 @@ a.pi.web:focus-visible{outline:3px solid var(--az);outline-offset:4px}
 .pi.web small{display:block;font-size:12px;font-weight:500;opacity:.7}
 .pi.web{padding-bottom:80px}
 .pg.primeros{margin-bottom:30px}
+/* Ruleta 3D (sin JavaScript se ve como una cuadricula normal) */
+.portada{padding:20px 5vw 0;text-align:center;overflow:hidden;background:#060607}
+.portada h1{font-size:clamp(30px,4vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff}
+.portada h1 em{font-style:normal;color:var(--rj2)}
+.portada>p{margin:10px 0 6px;color:#aab3bd;font-size:17px}
+.portada .pi.web{text-align:left;padding-bottom:70px}.portada .pi.web .mock{aspect-ratio:16/10.6}
+.rul{margin:0}
+.rul-pista{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.rul-nav{display:none}
+.rul.on{--w:min(540px,78vw,58vh);margin:0 -5vw}
+.rul.on .rul-pista{display:block;position:relative;height:calc(var(--w)*.72 + 84px);perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.rul.on .rul-pista.arr{cursor:grabbing}
+.rul.on .pi.web{position:absolute;left:50%;top:20px;width:var(--w);margin-left:calc(var(--w)/-2);background:#101217!important;backdrop-filter:none;transition:none;will-change:transform;-webkit-user-drag:none}
+.rul.on .pi.web img,.rul.on .pi.web video{-webkit-user-drag:none;pointer-events:none}
+/* Sin cuadro: solo la laptop y el celular, con una luz suave detras (--luz) */
+.rul.on .pi.web{background:none!important;border:0;box-shadow:none;border-radius:0}
+.rul.on .pi.web::before{content:"";position:absolute;inset:-6% -8% 4%;background:radial-gradient(ellipse 50% 50% at 50% 50%,color-mix(in srgb,var(--luz) 30%,transparent),transparent);opacity:0;transition:opacity .5s;pointer-events:none}
+.rul.on .pi.web.c::before{opacity:1}
+.rul.on .pi.web .cel{opacity:0;transition:opacity .4s}.rul.on .pi.web.c .cel{opacity:1}
+.rul.on .pi.web span{left:0;right:0;bottom:4px;padding:0;background:none;border:0;box-shadow:none;text-align:center;font-family:inherit;font-size:17px;letter-spacing:0;color:#fff;opacity:0;transition:opacity .35s}
+.rul.on .pi.web.c span{opacity:1}
+.rul.on .pi.web small{margin-top:3px;font-size:13px;color:#aab3bd;opacity:1}
+.rul .rul-ver{background:rgba(255,255,255,.05);color:#fff;border:1px solid color-mix(in srgb,var(--luz,#38bdf8) 60%,#2a2c33);box-shadow:none;transition:background .4s,border-color .4s}
+.rul .rul-ver:hover{background:color-mix(in srgb,var(--luz,#38bdf8) 22%,#111317)}
+.rul.on .rul-nav{display:flex;justify-content:center;align-items:center;gap:18px;padding:6px 5vw 20px}
+.rul-ver{min-width:260px;justify-content:center;font-size:17px;padding:13px 24px}
+.rul-b{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--ln2);background:#15171c;color:#fff;display:grid;place-items:center;cursor:pointer;transition:.25s}
+.rul-b:hover{border-color:var(--luz,#38bdf8);color:var(--luz,#38bdf8)}
+.rul-b:focus-visible{outline:3px solid var(--rj2);outline-offset:3px}
+@media(max-width:700px){.portada{padding-top:24px}.portada>p{font-size:15px}.rul.on{--w:78vw}.rul-ver{min-width:0;flex:1;font-size:15px;padding:12px 14px}.rul.on .pi.web{padding:16px 16px 74px}}
 .mq img[alt="Posada Lloshy"],.mq img[alt="Monte Sol"],.mq img[alt="Exploria"]{height:74px}
 @media(max-width:700px){.mq img[alt="Posada Lloshy"],.mq img[alt="Monte Sol"],.mq img[alt="Exploria"]{height:54px}}
 </style>
@@ -558,26 +588,29 @@ requestAnimationFrame(f)})()})();
   <a class="btn" href="https://wa.me/51935611505?text=Hola%20Gian,%20vi%20tu%20pagina%20y%20quiero%20cotizar" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.7 19.4z"/></svg>Escríbeme</a>
 </nav>
 
-<section class="slider">
-  <div class="slide on">
-    <div class="mock"><div class="lap"><video src="sim-img/otiniano-pc.mp4" poster="sim-img/otiniano-pc.png" autoplay muted loop playsinline preload="metadata"></video></div><div class="cel"><img src="sim-img/otiniano-app.png" alt="Vista en celular"></div></div>
-    <div class="txt"><div class="a">WEB + APP</div><div class="b">A TU MEDIDA</div><div class="c">TRANSPORTES OTINIANO</div><span class="d">transportesotiniano.com</span><q>Su web para captar clientes y su app para manejar la flota</q></div>
+<section class="portada" id="inicio">
+  <h1>Creo la <em>página web</em> de tu negocio</h1>
+  <p>Gira la ruleta y mira las webs que ya hice</p>
+  <!-- Ruleta 3D con las webs de clientes: gira sola, con flechas, arrastrando o con el teclado -->
+  <div class="rul" role="region" aria-roledescription="carrusel" aria-label="Webs de mis clientes">
+  <div class="rul-pista">
+    <a class="pi web" style="--luz:#ffd21a" href="https://grupomontesolperu.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/montesol-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/montesol-cel.jpg" alt="" width="390" height="844"></div></div><span>Monte Sol<small>grupomontesolperu.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ff6f2c" href="https://www.exploria.tours" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/exploria-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/exploria-cel.jpg" alt="" width="390" height="844"></div></div><span>Exploria<small>exploria.tours ↗</small></span></a>
+    <a class="pi web" style="--luz:#1fe0cf" href="https://trazzosyestilos.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/trazzos-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/trazzos-cel.jpg" alt="" width="390" height="844"></div></div><span>Trazzos &amp; Stilos<small>trazzosyestilos.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ff1f2b" href="https://www.transportesotiniano.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><video src="sim-img/otiniano-pc.mp4" poster="sim-img/otiniano-lap.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="cel"><video src="sim-img/otiniano-cel.mp4" poster="sim-img/otiniano-cel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></div><span>Transportes Otiniano<small>transportesotiniano.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ffb95e" href="https://www.julissainnovatex.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><video src="sim-img/julissa-pc.mp4" poster="sim-img/julissa-lap.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="cel"><video src="sim-img/julissa-cel.mp4" poster="sim-img/julissa-cel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></div><span>Julissa Innovatex<small>julissainnovatex.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#2f7bff" href="https://www.rocasistemax.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><video src="sim-img/clinica-pc.mp4" poster="sim-img/clinica-pc.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="cel"><video src="sim-img/clinica-cel.mp4" poster="sim-img/clinica-cel.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></div><span>ROCA Sistemax<small>rocasistemax.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ff7a00" href="https://chickenravick.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/ravick-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/ravick-cel.jpg" alt="" width="390" height="844"></div></div><span>Chicken Ravick<small>chickenravick.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ffb020" href="https://posadalloshy.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/lloshy-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/lloshy-cel.jpg" alt="" width="390" height="844"></div></div><span>Posada Lloshy<small>posadalloshy.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ff2038" href="https://corporacionalpamayo.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/alpamayo-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/alpamayo-cel.jpg" alt="" width="390" height="844"></div></div><span>Corporación Alpamayo<small>corporacionalpamayo.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#2f8bff" href="https://serviciosgeneralesjls.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/jls-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/jls-cel.jpg" alt="" width="390" height="844"></div></div><span>J&amp;LS Servicios Generales<small>serviciosgeneralesjls.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ffc873" href="https://linaresbojorquez.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/linares-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/linares-cel.jpg" alt="" width="390" height="844"></div></div><span>Linares &amp; Bojorquez<small>linaresbojorquez.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#f5dc3d" href="https://www.limpialion.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/limpialion-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/limpialion-cel.jpg" alt="" width="390" height="844"></div></div><span>Limpia Lion<small>limpialion.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#9b6bff" href="https://solnacientedigital.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/solnaciente-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/solnaciente-cel.jpg" alt="" width="390" height="844"></div></div><span>Sol Naciente Digital<small>solnacientedigital.com ↗</small></span></a>
+    <a class="pi web" style="--luz:#ff2b45" href="https://estacionalpamayo.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/estacion-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/estacion-cel.jpg" alt="" width="390" height="844"></div></div><span>Estación Alpamayo<small>estacionalpamayo.com ↗</small></span></a>
   </div>
-  <div class="slide s2">
-    <div class="mock"><div class="lap"><video src="sim-img/julissa-pc.mp4" poster="sim-img/julissa-pc.png" autoplay muted loop playsinline preload="metadata"></video></div><div class="cel"><video src="sim-img/julissa-cel.mp4" poster="sim-img/julissa-cel.png" autoplay muted loop playsinline preload="metadata"></video></div></div>
-    <div class="txt"><div class="a">TIENDA ONLINE</div><div class="b">+ PANEL</div><div class="c">JULISSA INNOVATEX</div><span class="d">julissainnovatex.com</span><q>La dueña cambia fotos, precios y productos ella misma</q></div>
+  <div class="rul-nav"><button type="button" class="rul-b" data-d="-1" aria-label="Web anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a class="btn rul-ver" target="_blank" rel="noopener" href="https://grupomontesolperu.com">Ver Monte Sol</a><button type="button" class="rul-b" data-d="1" aria-label="Web siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="slide s3">
-    <div class="mock"><div class="lap"><img src="sim-img/clinica-panel-pc.jpg" alt="Panel de facturación en computadora"></div><div class="cel"><img src="sim-img/clinica-panel-cel.jpg" alt="Panel de facturación en celular"></div></div>
-    <div class="txt"><div class="a">FACTURACIÓN</div><div class="b">ELECTRÓNICA</div><div class="c">CONECTADA A SUNAT</div><span class="d">Boletas · Facturas · Sedes</span><q>Sistemas de gestión para clínicas y negocios</q></div>
-  </div>
-  <div class="slide">
-    <div class="mock"><div class="lap"><video src="sim-img/clinica-pc.mp4" poster="sim-img/clinica-pc.jpg" autoplay muted loop playsinline preload="metadata"></video></div><div class="cel"><video src="sim-img/clinica-cel.mp4" poster="sim-img/clinica-cel.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div>
-    <div class="txt"><div class="a">CREO UNA</div><div class="b">PÁGINA WEB</div><div class="c">PARA TU NEGOCIO</div><span class="d">www.tunegocio.pe</span><q>Hacemos que tu negocio se vea más profesional</q></div>
-  </div>
-  <button class="arw l" aria-label="Anterior"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="arw r" aria-label="Siguiente"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="dots"></div>
 </section>
 
 <section class="cli">
@@ -622,7 +655,7 @@ requestAnimationFrame(f)})()})();
     </div>
   </div>
   <div class="pg">
-    <a class="pi web" href="https://chickenravick.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><video src="sim-img/ravick-lap.mp4" poster="sim-img/ravick-lap.jpg" autoplay muted loop playsinline preload="metadata"></video></div><div class="cel"><video src="sim-img/ravick-cel.mp4" poster="sim-img/ravick-cel.jpg" autoplay muted loop playsinline preload="metadata"></video></div></div><span>Chicken Ravick<small>chickenravick.com ↗</small></span></a>
+    <a class="pi web" href="https://chickenravick.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/ravick-lap.jpg" alt="" width="960" height="600"></div><div class="cel"><img src="sim-img/ravick-cel.jpg" alt="" width="390" height="844"></div></div><span>Chicken Ravick<small>chickenravick.com ↗</small></span></a>
     <a class="pi web" href="https://posadalloshy.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/lloshy-lap.jpg" alt="Posada Lloshy en computadora" loading="lazy" width="960" height="600"></div><div class="cel"><img src="sim-img/lloshy-cel.jpg" alt="Posada Lloshy en celular" loading="lazy" width="390" height="844"></div></div><span>Posada Lloshy<small>posadalloshy.com ↗</small></span></a>
     <a class="pi web" href="https://corporacionalpamayo.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/alpamayo-lap.jpg" alt="Corporación Alpamayo en computadora" loading="lazy" width="960" height="600"></div><div class="cel"><img src="sim-img/alpamayo-cel.jpg" alt="Corporación Alpamayo en celular" loading="lazy" width="390" height="844"></div></div><span>Corporación Alpamayo<small>corporacionalpamayo.com ↗</small></span></a>
     <a class="pi web" href="https://serviciosgeneralesjls.com" target="_blank" rel="noopener"><div class="mock"><div class="lap"><img src="sim-img/jls-lap.jpg" alt="J&amp;LS Servicios Generales en computadora" loading="lazy" width="960" height="600"></div><div class="cel"><img src="sim-img/jls-cel.jpg" alt="J&amp;LS Servicios Generales en celular" loading="lazy" width="390" height="844"></div></div><span>J&amp;LS Servicios Generales<small>serviciosgeneralesjls.com ↗</small></span></a>
@@ -670,12 +703,6 @@ requestAnimationFrame(f)})()})();
 <a class="fab" href="https://wa.me/51935611505?text=Hola%20Gian,%20vi%20tu%20pagina%20y%20quiero%20cotizar" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="50" height="50" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.5 1.8 6.3L4 29l7.9-1.8A12 12 0 0 0 16 27c6.6 0 12-5.4 12-12S22.6 3 16 3zm7 16.6c-.3.8-1.5 1.5-2.4 1.7-.6.1-1.5.2-4.3-.9-3.6-1.5-5.9-5.1-6.1-5.4-.2-.2-1.5-1.9-1.5-3.7s.9-2.6 1.2-3c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5.3.7 1 2.4 1.1 2.6.1.2.1.4 0 .6l-.3.6-.5.6c-.2.2-.4.4-.2.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.6 2.8 1.7.3.2.6.1.8-.1l1.3-1.3c.3-.3.5-.3.9-.2l2.6 1.2c.4.2.6.3.7.4.1.2.1.9-.2 1.7z"/></svg></a>
 
 <script>
-const slides=document.querySelectorAll('.slide');document.querySelector('.dots').innerHTML='<b></b>'.repeat(slides.length);const dots=document.querySelectorAll('.dots b');let i=0,t;
-function ir(n){slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on');clearInterval(t);t=setInterval(()=>ir(i+1),5000)}
-document.querySelector('.arw.l').onclick=()=>ir(i-1);document.querySelector('.arw.r').onclick=()=>ir(i+1);
-dots.forEach((d,k)=>d.onclick=()=>ir(k));ir(0);
-</script>
-<script>
 // Avisa al servidor cuando alguien toca un boton de WhatsApp
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
@@ -689,6 +716,75 @@ document.addEventListener('click', function (e) {
     }
   } catch (err) {}
 }, true);
+</script>
+<script>
+// Ruleta 3D de webs de clientes
+(function () {
+  var r = document.querySelector('.rul'); if (!r) return;
+  var pista = r.querySelector('.rul-pista'), it = [].slice.call(pista.children), n = it.length;
+  var ver = r.querySelector('.rul-ver'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos = 0, meta = 0, raf = 0, visible = false, arr = null, movio = false, ultimo = Date.now();
+  r.classList.add('on');
+  function mod(a) { return ((a % n) + n) % n; }
+  function pintar() {
+    var w = it[0].offsetWidth, chico = innerWidth < 700;
+    it.forEach(function (el, k) {
+      var d = mod(k - pos + n / 2) - n / 2, a = Math.abs(d), s = d < 0 ? -1 : 1;
+      var x = s * (Math.min(a, 1) * w * (chico ? .8 : .66) + Math.max(a - 1, 0) * w * .4);
+      el.style.transform = 'translate3d(' + x + 'px,0,' + (-Math.min(a, 4) * 190) + 'px) rotateY(' + (-s * Math.min(a, 1) * 38) + 'deg)';
+      el.style.zIndex = 100 - Math.round(a * 10);
+      el.style.opacity = Math.max(0, Math.min(1, 3.4 - a));
+      el.style.visibility = a > 3.4 ? 'hidden' : 'visible';
+      el.style.filter = a < .05 ? 'none' : 'brightness(' + (1 - Math.min(a, 3) * .22) + ')';
+    });
+  }
+  // Solo se mueve la web del frente; las demas esperan en pausa
+  function videos() {
+    it.forEach(function (el) {
+      var va = visible && !quieto && el.classList.contains('c');
+      el.querySelectorAll('video').forEach(function (v) { if (!va) v.pause(); else if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } });
+    });
+  }
+  function centro() {
+    var k = mod(Math.round(meta));
+    it.forEach(function (el, j) { el.classList.toggle('c', j === k); el.tabIndex = j === k ? 0 : -1; });
+    videos();
+    var t = it[k].querySelector('span').firstChild.textContent;
+    r.style.setProperty('--luz', it[k].style.getPropertyValue('--luz')); ver.href = it[k].href; ver.textContent = 'Ver ' + t;
+  }
+  function paso() {
+    var f = meta - pos; pos += f * (quieto ? 1 : .11);
+    if (Math.abs(f) < .002) { pos = meta; raf = 0; } else raf = requestAnimationFrame(paso);
+    pintar();
+  }
+  function ir(m) { meta = m; ultimo = Date.now(); centro(); if (!raf) raf = requestAnimationFrame(paso); }
+  r.querySelectorAll('.rul-b').forEach(function (b) { b.onclick = function () { ir(Math.round(meta) + +b.dataset.d); }; });
+  r.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); ir(Math.round(meta) + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  // Arrastrar con mouse o dedo
+  pista.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  pista.addEventListener('pointerdown', function (e) { if (e.button) return; arr = { x: e.clientX, m: meta }; movio = false; });
+  addEventListener('pointermove', function (e) {
+    if (!arr) return; var dx = e.clientX - arr.x;
+    if (Math.abs(dx) > 6) { movio = true; pista.classList.add('arr'); }
+    if (movio) { meta = arr.m - dx / (it[0].offsetWidth * .6); ultimo = Date.now(); if (!raf) raf = requestAnimationFrame(paso); }
+  });
+  function soltar() { if (!arr) return; arr = null; pista.classList.remove('arr'); if (movio) ir(Math.round(meta)); }
+  addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+  // Tocar una web de al lado la trae al centro; tocar la del centro la abre
+  pista.addEventListener('click', function (e) {
+    if (movio) { e.preventDefault(); movio = false; return; }
+    var el = e.target.closest('.pi.web'); if (!el || el.classList.contains('c')) return;
+    e.preventDefault(); ir(Math.round(meta) + Math.round(mod(it.indexOf(el) - meta + n / 2) - n / 2));
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { visible = v[0].isIntersecting; ultimo = Date.now(); videos(); }, { threshold: .3 }).observe(r);
+  if (!quieto) setInterval(function () {
+    if (visible && !arr && !document.hidden && !r.querySelector(':focus-visible') && Date.now() - ultimo > 6000) ir(Math.round(meta) + 1);
+  }, 400);
+  addEventListener('resize', pintar);
+  centro(); pintar();
+})();
 </script>
 </body>
 </html>
